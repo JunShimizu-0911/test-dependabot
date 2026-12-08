@@ -152,6 +152,11 @@ activemq-data/
 # Environments
 .env
 .envrc
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
 .venv
 env/
 venv/

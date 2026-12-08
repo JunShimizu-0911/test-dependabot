@@ -1,0 +1,2 @@
+vpc_id             = "vpc-07cfbd669e5038dcd"
+internet_gateway_id = "igw-038775c13b5c45ad9"

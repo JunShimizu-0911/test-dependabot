@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    # 通常のバージョン更新は、公開後 1 日経った版だけを候補にする。
+    cooldown:
+      default-days: 1
+    # 対象のマイナー/パッチ更新を、週次実行時に 1 件の PR へまとめる。
+    groups:
+      weekly-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    # グループに入らないメジャー更新も PR にしない。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
